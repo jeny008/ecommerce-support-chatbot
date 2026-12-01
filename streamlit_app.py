@@ -2,49 +2,42 @@
 import streamlit as st
 from gradio_client import Client
 
+# ---------------- PAGE CONFIG ----------------
 st.set_page_config(
-    page_title="Customer Support",
+    page_title="Support AI Agent",
     page_icon="💬",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="collapsed"
 )
 
 SPACE_ID = "jaynika/ecommerce-support-chatbot"
 
-# Session state
+# ---------------- SESSION STATE ----------------
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = False
 
-# Theme toggle
-left, right = st.columns([8, 2])
 
-with right:
-    dark_mode = st.toggle(
-        "🌙 Dark mode",
-        value=st.session_state.dark_mode
-    )
-
-    if dark_mode != st.session_state.dark_mode:
-        st.session_state.dark_mode = dark_mode
-        st.rerun()
-
-# Theme colors
+# ---------------- THEME COLORS ----------------
 if st.session_state.dark_mode:
     bg = "#212121"
     panel = "#2b2b2b"
     text = "#f5f5f5"
+    muted = "#b5b5b5"
     border = "#444444"
     input_bg = "#303030"
 else:
     bg = "#ffffff"
     panel = "#f7f7f8"
     text = "#202123"
+    muted = "#777777"
     border = "#e5e5e5"
     input_bg = "#ffffff"
 
-# CSS
+
+# ---------------- CUSTOM CSS ----------------
 st.markdown(f"""
 <style>
     html, body, .stApp,
@@ -66,6 +59,7 @@ st.markdown(f"""
     }}
 
     [data-testid="stBottom"] {{
+        background-color: {bg} !important;
         border-top: 1px solid {border} !important;
     }}
 
@@ -85,13 +79,27 @@ st.markdown(f"""
         background-color: {panel} !important;
         color: {text} !important;
         border: 1px solid {border} !important;
-        border-radius: 14px;
+        border-radius: 14px !important;
         padding: 14px;
         margin-bottom: 12px;
     }}
 
-    h1, h2, h3, p, label, span {{
+    h1, h2, h3, p, label {{
         color: {text};
+    }}
+
+    .agent-title {{
+        font-size: 27px;
+        font-weight: 700;
+        color: {text};
+        padding-top: 8px;
+    }}
+
+    .welcome-title {{
+        font-size: 38px;
+        font-weight: 700;
+        color: {text};
+        text-align: center;
     }}
 
     #MainMenu, footer {{
@@ -101,32 +109,62 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 
+# ---------------- HUGGING FACE CLIENT ----------------
 @st.cache_resource
 def get_client():
     return Client(SPACE_ID)
 
 
-# Welcome screen
+# ---------------- TOP HEADER ----------------
+header_left, header_right = st.columns([8, 2])
+
+with header_left:
+    st.markdown(
+        '<div class="agent-title">💬 Support AI Agent</div>',
+        unsafe_allow_html=True
+    )
+
+with header_right:
+    dark_mode = st.toggle(
+        "🌙 Dark mode",
+        value=st.session_state.dark_mode
+    )
+
+    if dark_mode != st.session_state.dark_mode:
+        st.session_state.dark_mode = dark_mode
+        st.rerun()
+
+st.divider()
+
+
+# ---------------- WELCOME SCREEN ----------------
 if not st.session_state.messages:
     st.markdown(
-        "<div style='text-align:center;padding:110px 10px 45px'>"
-        "<h1>How can I help you today?</h1>"
-        "</div>",
+        """
+        <div style="text-align:center; padding:100px 10px 50px;">
+            <div class="welcome-title">
+                How can I help you today?
+            </div>
+        </div>
+        """,
         unsafe_allow_html=True
     )
 
 
-# Display conversation
+# ---------------- DISPLAY CONVERSATION HISTORY ----------------
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
 
-# Chat input
+# ---------------- CHAT INPUT ----------------
 prompt = st.chat_input("Message...")
 
+
+# ---------------- AI RESPONSE ----------------
 if prompt:
 
+    # Display and save user message
     st.session_state.messages.append({
         "role": "user",
         "content": prompt
@@ -135,9 +173,11 @@ if prompt:
     with st.chat_message("user"):
         st.markdown(prompt)
 
+    # Generate assistant response
     with st.chat_message("assistant"):
         try:
             with st.spinner("Thinking..."):
+
                 client = get_client()
 
                 response = client.predict(
@@ -153,11 +193,14 @@ if prompt:
 
             st.markdown(answer)
 
+            # Save assistant response
             st.session_state.messages.append({
                 "role": "assistant",
                 "content": answer
             })
 
         except Exception as error:
-            st.error("Unable to connect to AI service. Please try again.")
+            st.error(
+                "Unable to connect to AI service. Please try again."
+            )
             st.caption(f"Technical detail: {error}")

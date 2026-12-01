@@ -22,12 +22,12 @@ if "dark_mode" not in st.session_state:
 
 # ---------------- THEME COLORS ----------------
 if st.session_state.dark_mode:
-    bg = "#212121"
-    panel = "#2b2b2b"
-    text = "#f5f5f5"
-    muted = "#b5b5b5"
-    border = "#444444"
-    input_bg = "#303030"
+bg = "#ffffff"
+panel = "#f7f7f8"
+text = "#202123"
+muted = "#777777"
+border = "#e5e5e5"
+input_bg = "#ffffff"
 else:
     bg = "#ffffff"
     panel = "#f7f7f8"
@@ -38,83 +38,111 @@ else:
 
 
 # ---------------- CUSTOM CSS ----------------
+
 st.markdown(f"""
 <style>
+    /* Overall white theme */
     html, body, .stApp,
     [data-testid="stAppViewContainer"],
     [data-testid="stMain"],
     [data-testid="stMainBlockContainer"],
     [data-testid="stBottom"],
-    [data-testid="stBottom"] > div {{
-        background-color: {bg} !important;
-        color: {text} !important;
-    }}
+    [data-testid="stBottom"] > div {
+        background-color: #ffffff !important;
+        color: #202123 !important;
+    }
 
-    [data-testid="stHeader"] {{
-        background-color: {bg} !important;
-    }}
+    /* Header */
+    [data-testid="stHeader"] {
+        background-color: #ffffff !important;
+    }
 
-    [data-testid="stSidebar"] {{
+    /* Hide sidebar */
+    [data-testid="stSidebar"] {
         display: none !important;
-    }}
+    }
 
-    [data-testid="stBottom"] {{
-        background-color: {bg} !important;
-        border-top: 1px solid {border} !important;
-    }}
+    /* Bottom input area */
+    [data-testid="stBottom"] {
+        background-color: #ffffff !important;
+        border-top: 1px solid #eeeeee !important;
+    }
 
+    /* Chat input */
     [data-testid="stChatInput"],
-    [data-testid="stChatInput"] > div {{
-        background-color: {input_bg} !important;
-        border: 1px solid {border} !important;
+    [data-testid="stChatInput"] > div {
+        background-color: #ffffff !important;
+        border: 1px solid #dddddd !important;
         border-radius: 14px !important;
-    }}
+    }
 
-    [data-testid="stChatInput"] textarea {{
-        color: {text} !important;
-        background-color: transparent !important;
-    }}
+    [data-testid="stChatInput"] textarea {
+        color: #202123 !important;
+        background-color: #ffffff !important;
+    }
 
-    [data-testid="stChatMessage"] {{
-        color: {text} !important;
-        border: 1px solid {border} !important;
+    [data-testid="stChatInput"] textarea::placeholder {
+        color: #888888 !important;
+        opacity: 1 !important;
+    }
+
+    /* Chat messages */
+    [data-testid="stChatMessage"] {
+        background-color: #f7f7f8 !important;
+        color: #202123 !important;
+        border: 1px solid #e5e5e5 !important;
         border-radius: 14px !important;
-        padding: 14px;
-        margin-bottom: 12px;
-    }}
+        padding: 14px !important;
+        margin-bottom: 12px !important;
+    }
 
-    h1, h2, h3, p, label {{
-        color: {text};
-    }}
+    [data-testid="stChatMessage"] p {
+        color: #202123 !important;
+    }
 
-    .agent-title {{
-        font-size: 27px;
+    /* Headings and text */
+    h1, h2, h3, p, label {
+        color: #202123 !important;
+    }
+
+    .agent-title {
+        font-size: 30px;
         font-weight: 700;
-        color: {text};
+        color: #202123;
         padding-top: 8px;
-    }}
+    }
 
-    .welcome-title {{
+    .welcome-title {
         font-size: 38px;
         font-weight: 700;
-        color: {text};
+        color: #202123;
         text-align: center;
-    }}
+    }
 
-    [data-testid="stMainBlockContainer"] {{
-    padding-top: 1rem !important;
-}}
+    /* Error messages */
+    [data-testid="stAlert"] {
+        background-color: #ffffff !important;
+        color: #202123 !important;
+        border: 1px solid #e5e5e5 !important;
+        border-radius: 12px !important;
+    }
 
-[data-testid="stChatInput"] textarea::placeholder {{
-    color: #888888 !important;
-    opacity: 1 !important;
-}}
+    [data-testid="stAlert"] p {
+        color: #202123 !important;
+    }
 
-    #MainMenu, footer {{
+    /* Main content spacing */
+    [data-testid="stMainBlockContainer"] {
+        padding-top: 1rem !important;
+    }
+
+    /* Hide Streamlit branding */
+    #MainMenu, footer {
         visibility: hidden;
-    }}
+    }
 </style>
 """, unsafe_allow_html=True)
+
 
 
 # ---------------- HUGGING FACE CLIENT ----------------

@@ -60,68 +60,77 @@ else:
 
 
 # ---------------- CUSTOM CSS ----------------
+
+# ---------------- CUSTOM CSS ----------------
 st.markdown(f"""
 <style>
-    .stApp {{
-        background-color: {bg};
-        color: {text};
-    }}
+    html, body, .stApp,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"],
+    [data-testid="stMainBlockContainer"],
+    [data-testid="stBottom"],
+    [data-testid="stBottom"] > div {
+        background-color: {bg} !important;
+        color: {text} !important;
+    }
 
-    [data-testid="stSidebar"] {{
-        display: none;
-    }}
+    [data-testid="stHeader"] {
+        background-color: {bg} !important;
+    }
 
-    [data-testid="stHeader"] {{
-        background: {bg};
-    }}
+    [data-testid="stSidebar"] {
+        display: none !important;
+    }
 
-    [data-testid="stBottom"] {{
-        background: {bg};
-    }}
+    [data-testid="stBottom"] {
+        border-top: 1px solid {border} !important;
+    }
 
-    [data-testid="stChatMessage"] {{
-        background-color: {panel};
-        border: 1px solid {border};
+    [data-testid="stChatInput"],
+    [data-testid="stChatInput"] > div {
+        background-color: {input_bg} !important;
+        border: 1px solid {border} !important;
+        border-radius: 14px !important;
+    }
+
+    [data-testid="stChatInput"] textarea {
+        color: {text} !important;
+        background-color: transparent !important;
+    }
+
+    [data-testid="stChatMessage"] {
+        background-color: {panel} !important;
+        color: {text} !important;
+        border: 1px solid {border} !important;
         border-radius: 14px;
         padding: 14px;
         margin-bottom: 12px;
-    }}
+    }
 
-    [data-testid="stChatInput"] {{
-        background-color: {input_bg};
-        border: 1px solid {border};
-        border-radius: 14px;
-    }}
+    h1, h2, h3, p, label, span {
+        color: {text};
+    }
 
-    [data-testid="stChatInput"] textarea {{
+    div.stButton > button {
+        background-color: {panel} !important;
         color: {text} !important;
-    }}
-
-    h1, h2, h3, p, label, span {{
-        color: {text};
-    }}
-
-    div.stButton > button {{
+        border: 1px solid {border} !important;
         border-radius: 10px;
-        border: 1px solid {border};
-        background: {panel};
-        color: {text};
-    }}
+    }
 
-    div.stButton > button:hover {{
-        border-color: #888888;
-    }}
+    div.stButton > button:hover {
+        border-color: #888888 !important;
+    }
 
-    hr {{
-        border-color: {border};
-    }}
+    hr {
+        border-color: {border} !important;
+    }
 
-    #MainMenu, footer {{
+    #MainMenu, footer {
         visibility: hidden;
-    }}
+    }
 </style>
 """, unsafe_allow_html=True)
-
 
 # ---------------- HUGGING FACE CLIENT ----------------
 @st.cache_resource

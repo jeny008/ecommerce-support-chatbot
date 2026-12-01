@@ -133,7 +133,7 @@ with header_left:
         """
         <div style="
             text-align: center;
-            font-size: 38px;
+            font-size: 40px;
             font-weight: 800;
             padding-top: 25px;
             padding-bottom: 15px;

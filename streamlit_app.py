@@ -115,12 +115,23 @@ def get_client():
     return Client(SPACE_ID)
 
 
+
 # ---------------- TOP HEADER ----------------
 header_left, header_right = st.columns([8, 2])
 
 with header_left:
     st.markdown(
-        '<div class="agent-title">💬 Support AI Agent</div>',
+        """
+        <div style="
+            text-align: center;
+            font-size: 38px;
+            font-weight: 800;
+            padding-top: 25px;
+            padding-bottom: 15px;
+        ">
+            💬 Support AI Agent
+        </div>
+        """,
         unsafe_allow_html=True
     )
 
@@ -134,7 +145,7 @@ with header_right:
         st.session_state.dark_mode = dark_mode
         st.rerun()
 
-st.divider()
+# No st.divider() here — horizontal line removed
 
 
 

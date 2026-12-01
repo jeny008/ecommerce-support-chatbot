@@ -30,107 +30,98 @@ input_bg = "#ffffff"
 
 # ---------------- CUSTOM CSS ----------------
 
+
+# ---------------- CUSTOM CSS ----------------
 st.markdown(f"""
 <style>
-    /* Overall white theme */
     html, body, .stApp,
     [data-testid="stAppViewContainer"],
     [data-testid="stMain"],
     [data-testid="stMainBlockContainer"],
     [data-testid="stBottom"],
-    [data-testid="stBottom"] > div {
+    [data-testid="stBottom"] > div {{
         background-color: #ffffff !important;
         color: #202123 !important;
-    }
+    }}
 
-    /* Header */
-    [data-testid="stHeader"] {
+    [data-testid="stHeader"] {{
         background-color: #ffffff !important;
-    }
+    }}
 
-    /* Hide sidebar */
-    [data-testid="stSidebar"] {
+    [data-testid="stSidebar"] {{
         display: none !important;
-    }
+    }}
 
-    /* Bottom input area */
-    [data-testid="stBottom"] {
+    [data-testid="stBottom"] {{
         background-color: #ffffff !important;
         border-top: 1px solid #eeeeee !important;
-    }
+    }}
 
-    /* Chat input */
     [data-testid="stChatInput"],
-    [data-testid="stChatInput"] > div {
+    [data-testid="stChatInput"] > div {{
         background-color: #ffffff !important;
         border: 1px solid #dddddd !important;
         border-radius: 14px !important;
-    }
+    }}
 
-    [data-testid="stChatInput"] textarea {
+    [data-testid="stChatInput"] textarea {{
         color: #202123 !important;
         background-color: #ffffff !important;
-    }
+    }}
 
-    [data-testid="stChatInput"] textarea::placeholder {
+    [data-testid="stChatInput"] textarea::placeholder {{
         color: #888888 !important;
         opacity: 1 !important;
-    }
+    }}
 
-    /* Chat messages */
-    [data-testid="stChatMessage"] {
+    [data-testid="stChatMessage"] {{
         background-color: #f7f7f8 !important;
         color: #202123 !important;
         border: 1px solid #e5e5e5 !important;
         border-radius: 14px !important;
         padding: 14px !important;
         margin-bottom: 12px !important;
-    }
+    }}
 
-    [data-testid="stChatMessage"] p {
+    [data-testid="stChatMessage"] p {{
         color: #202123 !important;
-    }
+    }}
 
-    /* Headings and text */
-    h1, h2, h3, p, label {
+    h1, h2, h3, p, label {{
         color: #202123 !important;
-    }
+    }}
 
-    .agent-title {
+    .agent-title {{
         font-size: 30px;
         font-weight: 700;
         color: #202123;
-        padding-top: 8px;
-    }
+    }}
 
-    .welcome-title {
+    .welcome-title {{
         font-size: 38px;
         font-weight: 700;
         color: #202123;
         text-align: center;
-    }
+    }}
 
-    /* Error messages */
-    [data-testid="stAlert"] {
+    [data-testid="stAlert"] {{
         background-color: #ffffff !important;
         color: #202123 !important;
         border: 1px solid #e5e5e5 !important;
         border-radius: 12px !important;
-    }
+    }}
 
-    [data-testid="stAlert"] p {
+    [data-testid="stAlert"] p {{
         color: #202123 !important;
-    }
+    }}
 
-    /* Main content spacing */
-    [data-testid="stMainBlockContainer"] {
+    [data-testid="stMainBlockContainer"] {{
         padding-top: 1rem !important;
-    }
+    }}
 
-    /* Hide Streamlit branding */
-    #MainMenu, footer {
+    #MainMenu, footer {{
         visibility: hidden;
-    }
+    }}
 </style>
 """, unsafe_allow_html=True)
 

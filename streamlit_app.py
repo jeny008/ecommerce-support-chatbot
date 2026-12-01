@@ -16,14 +16,12 @@ SPACE_ID = "jaynika/ecommerce-support-chatbot"
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-if "api_history" not in st.session_state:
-    st.session_state.api_history = []
-
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = False
 
 if "pending_prompt" not in st.session_state:
     st.session_state.pending_prompt = None
+
 
 # ---------------- THEME TOGGLE ----------------
 header_left, header_right = st.columns([8, 2])
@@ -43,6 +41,7 @@ with header_right:
         st.session_state.dark_mode = dark_mode
         st.rerun()
 
+
 # ---------------- THEME COLORS ----------------
 if st.session_state.dark_mode:
     bg = "#212121"
@@ -58,6 +57,7 @@ else:
     muted = "#777777"
     border = "#e5e5e5"
     input_bg = "#ffffff"
+
 
 # ---------------- CUSTOM CSS ----------------
 st.markdown(f"""
@@ -101,11 +101,6 @@ st.markdown(f"""
         color: {text};
     }}
 
-    .caption-text {{
-        color: {muted};
-        font-size: 14px;
-    }}
-
     div.stButton > button {{
         border-radius: 10px;
         border: 1px solid {border};
@@ -127,22 +122,25 @@ st.markdown(f"""
 </style>
 """, unsafe_allow_html=True)
 
+
 # ---------------- HUGGING FACE CLIENT ----------------
 @st.cache_resource
 def get_client():
     return Client(SPACE_ID)
 
+
 # ---------------- NEW CHAT ----------------
 if st.button("＋ New Chat"):
     st.session_state.messages = []
-    st.session_state.api_history = []
     st.session_state.pending_prompt = None
     st.rerun()
 
 st.divider()
 
+
 # ---------------- WELCOME SCREEN ----------------
 if not st.session_state.messages:
+
     st.markdown(
         "<div style='text-align:center;padding:90px 10px 35px'>"
         "<h1>How can I help you today?</h1>"
@@ -163,15 +161,20 @@ if not st.session_state.messages:
 
     for i, question in enumerate(suggestions):
         with cols[i % 2]:
-            if st.button(question, key=f"suggestion_{i}",
-                         use_container_width=True):
+            if st.button(
+                question,
+                key=f"suggestion_{i}",
+                use_container_width=True
+            ):
                 st.session_state.pending_prompt = question
                 st.rerun()
+
 
 # ---------------- CHAT HISTORY ----------------
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
+
 
 # ---------------- CHAT INPUT ----------------
 prompt = st.chat_input("Message Support AI...")
@@ -179,6 +182,7 @@ prompt = st.chat_input("Message Support AI...")
 if st.session_state.pending_prompt:
     prompt = st.session_state.pending_prompt
     st.session_state.pending_prompt = None
+
 
 # ---------------- AI RESPONSE ----------------
 if prompt:
@@ -198,9 +202,11 @@ if prompt:
 
                 client = get_client()
 
+                # Send only the user's message.
+                # Gradio ChatInterface manages conversation history
+                # on its own; no history argument is sent here.
                 response = client.predict(
-                    message=prompt,
-                    history=st.session_state.api_history,
+                    prompt,
                     api_name="/respond"
                 )
 
@@ -217,11 +223,8 @@ if prompt:
                 "content": answer
             })
 
-            st.session_state.api_history.extend([
-                {"role": "user", "content": prompt},
-                {"role": "assistant", "content": answer}
-            ])
-
         except Exception as error:
-            st.error("Unable to connect to AI service. Please try again.")
+            st.error(
+                "Unable to connect to AI service. Please try again."
+            )
             st.caption(f"Technical detail: {error}")

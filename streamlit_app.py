@@ -234,8 +234,21 @@ if prompt:
                 "content": answer
             })
 
-        except Exception as error:
-            st.error(
-                "Unable to connect to AI service. Please try again."
-            )
-            st.caption(f"Technical detail: {error}")
+        
+except Exception as error:
+    st.markdown("""
+    <div style="
+        background-color: #ffffff;
+        color: #202123;
+        border: 1px solid #dddddd;
+        border-radius: 14px;
+        padding: 18px 22px;
+        margin: 10px 0;
+        font-size: 16px;
+    ">
+        Unable to connect to AI service. Please try again.
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.caption(f"Technical detail: {error}")
+

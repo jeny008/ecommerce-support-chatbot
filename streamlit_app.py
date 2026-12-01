@@ -101,14 +101,15 @@ st.markdown(f"""
         color: {text};
         text-align: center;
     }}
-        [data-testid="stMainBlockContainer"] {
-        padding-top: 1rem !important;
-    }
 
-    [data-testid="stChatInput"] textarea::placeholder {
-        color: #888888 !important;
-        opacity: 1 !important;
-    }
+    [data-testid="stMainBlockContainer"] {{
+    padding-top: 1rem !important;
+}}
+
+[data-testid="stChatInput"] textarea::placeholder {{
+    color: #888888 !important;
+    opacity: 1 !important;
+}}
 
     #MainMenu, footer {{
         visibility: hidden;

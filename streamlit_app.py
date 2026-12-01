@@ -76,7 +76,6 @@ st.markdown(f"""
     }}
 
     [data-testid="stChatMessage"] {{
-        background-color: {panel} !important;
         color: {text} !important;
         border: 1px solid {border} !important;
         border-radius: 14px !important;

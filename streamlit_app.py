@@ -101,6 +101,14 @@ st.markdown(f"""
         color: {text};
         text-align: center;
     }}
+        [data-testid="stMainBlockContainer"] {
+        padding-top: 1rem !important;
+    }
+
+    [data-testid="stChatInput"] textarea::placeholder {
+        color: #888888 !important;
+        opacity: 1 !important;
+    }
 
     #MainMenu, footer {{
         visibility: hidden;
@@ -155,7 +163,7 @@ if not st.session_state.messages:
         """
         <div style="
             text-align: center;
-            padding: 100px 10px 50px;
+            padding:35px 10px 30px;
             font-size: 38px;
             font-weight: 700;
         ">

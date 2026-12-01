@@ -137,18 +137,23 @@ with header_right:
 st.divider()
 
 
+
 # ---------------- WELCOME SCREEN ----------------
 if not st.session_state.messages:
     st.markdown(
         """
-        <div style="text-align:center; padding:100px 10px 50px;">
-            <div class="welcome-title">
-                How can I help you today?
-            </div>
+        <div style="
+            text-align: center;
+            padding: 100px 10px 50px;
+            font-size: 38px;
+            font-weight: 700;
+        ">
+            How can I help you today?
         </div>
         """,
         unsafe_allow_html=True
     )
+
 
 
 # ---------------- DISPLAY CONVERSATION HISTORY ----------------

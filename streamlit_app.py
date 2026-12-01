@@ -137,7 +137,7 @@ with header_left:
             font-weight: 800;
             padding-top: 25px;
             padding-bottom: 15px;
-            margin-right:-165px;
+            margin-right:-200px;
         ">
             💬 Support AI Agent
         </div>

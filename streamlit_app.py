@@ -21,21 +21,12 @@ if "dark_mode" not in st.session_state:
 
 
 # ---------------- THEME COLORS ----------------
-if st.session_state.dark_mode:
 bg = "#ffffff"
 panel = "#f7f7f8"
 text = "#202123"
 muted = "#777777"
 border = "#e5e5e5"
 input_bg = "#ffffff"
-else:
-    bg = "#ffffff"
-    panel = "#f7f7f8"
-    text = "#202123"
-    muted = "#777777"
-    border = "#e5e5e5"
-    input_bg = "#ffffff"
-
 
 # ---------------- CUSTOM CSS ----------------
 

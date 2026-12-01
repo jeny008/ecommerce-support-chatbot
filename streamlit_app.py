@@ -122,7 +122,10 @@ st.markdown("""
 # ---------------- HUGGING FACE CLIENT ----------------
 @st.cache_resource
 def get_client():
-    return Client(SPACE_ID)
+    return Client(
+        SPACE_ID,
+        token=st.secrets["HG_AI_AGENT"]
+    )
 
 
 # ---------------- TOP HEADER ----------------
